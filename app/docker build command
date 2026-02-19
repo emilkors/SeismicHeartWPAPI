@@ -1,0 +1,10 @@
+for at bygge den:
+docker build -f SeismicHeartWPAPI/Dockerfile -t loading_module-api:latest .
+Kaldes fra Code mappen
+
+for at køre den:
+docker run -p 8000:8000 loading_module-api:latest
+
+for at køre den lokalt ikke i docker:
+uvicorn app.main:app --reload
+kaldes fra SeismicHeartWPAPI mappen

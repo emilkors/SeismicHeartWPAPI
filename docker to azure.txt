@@ -1,0 +1,40 @@
+Login i command prompt:
+az login
+
+Create resource group
+az group create --name <Resource Group name> --location westeurope
+
+Create Azure Container Registry (ACR)
+az acr create --resource-group <Resource Group name> --name <Registry name> --sku Basic --admin-enabled true
+
+Login to ACR
+az acr login --name <Registry name>
+
+Tag image (fra Docker) for Azure
+docker tag <Docker name:version> <Registry name>.azurecr.io/<Docker name:version>
+
+Push image to Azure
+docker push <Registry name>.azurecr.io/<Docker name:version>
+
+Get Registry credentials
+az acr credential show --name <Registry name>
+Copy username and password
+
+Register container instance provider (one time only)
+az provider register --namespace Microsoft.ContainerInstance
+Tjek at 
+az provider show --namespace Microsoft.ContainerInstance --query registrationState
+returnerer "Registered"
+
+Create Azure Container Instance (ACI)
+az container create --resource-group <Resource Group name> --name <container app name> --image <Registry name>.azurecr.io/<Docker name:version> --registry-login-server <Registry name>.azurecr.io --registry-username <your-username> --registry-password <your-password> --dns-name-label <container app name> --ports 8000 --os-type Linux --cpu 2 --memory 4
+
+Updates:
+docker build -t loading_module-api:v2 .
+docker tag loading_module-api:v2 \
+  seismicheartregistry.azurecr.io/loading_module-api:v2
+docker push seismicheartregistry.azurecr.io/loading_module-api:v2
+az container delete \
+  --name seismicheart-containerapp \
+  --resource-group SeismicHeartResourceGroup \
+  --yes

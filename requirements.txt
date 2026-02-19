@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+numpy
+pandas
+pydantic
+redis
+scipy
+h5py
+scikit-learn
+torch
+neurokit2
+matplotlib
+tqdm
+zlib-ng
+pybase64
